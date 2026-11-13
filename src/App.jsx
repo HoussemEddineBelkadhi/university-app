@@ -1,14 +1,25 @@
 import StudentCard from './components/StudentCard'
-// import Header from '.comonents/Header.jsx'
+import Header from './components/Header.jsx'
 import kali from './assets/kali-linux.png'
 import debian from './assets/debian.png'
 import archlinux from './assets/arch-linux.png'
+import Footer from './components/Footer.jsx'
+import Navbar from './components/Navbar.jsx'
+import './App.css'
+import { useState } from 'react'
+import StudentForm from './components/StudentForm.jsx'
 
 
 
 
-const students = [
+
+
+
+function App() {
+
+  const [students,setStudent] = useState([ 
   {
+  id: 1,
   nom: "Belkadhi",
   prenom: "Houssem Eddine",
   age: 20,
@@ -22,6 +33,7 @@ const students = [
   image: archlinux
 } ,
 {
+  id: 2,
   nom: "ben slima",
   prenom: "hamma",
   age: 23,
@@ -32,6 +44,7 @@ const students = [
   image: debian
 } ,
 {
+  id: 3,
   nom: "abd elkafi",
   prenom: "ahmed",
   age: 20,
@@ -40,13 +53,52 @@ const students = [
   AnneeEtude: 2,
   image: kali
 }
-
 ] 
+)
 
-function App() {
 
+  function DeleteStudent(id) {
+    const updatedStudents = students.filter((student) => student.id !== id);
+    setStudent(updatedStudents);
+  }
+  /* alternative implementation of DeleteStudent function using the previous state of students
+  function DeleteStudent1(id) {
+    setStudent((prevStudents) => prevStudents.filter((student) => student.id !== id));
+  }
+  */
+
+  function ModifyStudent(id) {
+    const NewName = prompt("Enter the new name for the student:") ;if
+    (NewName.trim !== "") {
+    setStudent((prevStudents) =>
+      prevStudents.map((student) =>
+        student.id === id ? { ...student, nom: NewName } : student
+      )
+    );
+  }
+}
+  const [searchTerm, setSearchTerm] = useState("");
+  function SearchStudent(event) {
+    setSearchTerm(event.target.value);
+  }
+
+  function AddStudent(nouvelEtudiant) {
+  const etudiantAvecId = {
+    ...nouvelEtudiant,
+    id: Date.now(),
+    };
+setStudent((anciensEtudiants) => [...anciensEtudiants, etudiantAvecId]);
+
+  }
   return (
     <div>
+      <Header />
+      <Navbar />
+      <StudentForm onAjouterEtudiant={AddStudent} />
+      <div className='action'>
+        <button onClick={AddStudent}>+ ajouter un etudiant  </button>
+      </div>
+      <div className="container">
       {students.map((student) => ( 
         <StudentCard
          image={student.image}
@@ -61,9 +113,12 @@ function App() {
          grupe={student.grupe}
          classe={student.classe}
          ville={student.ville}
-         
+         id={student.id}
+         supprimer = {DeleteStudent}
+         modifyStudent = {ModifyStudent}
         />
-      ))}
+      ))}</div>
+      <Footer />
     </div>
   )
 }

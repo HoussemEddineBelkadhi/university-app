@@ -21,3 +21,9 @@ body {
   background-color: #f0f0f0;
   font-family: jetbrains mono, monospace;
 }
+.container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
