@@ -1,18 +1,20 @@
 import "./StudentForm.css"
 import { useState } from 'react'
 
-function StudentForm({ onAjouterEtudiant }) {
-    const [nom, setNom] = useState ("");
-    const [prenom, setPrenom] = useState ("");
-    const [email, setEmail] = useState("");
-    const [telephone, setTelephone] = useState("");
-    const [filiere, setFiliere] = useState("");
-    const [anneeEtude, setAnneeEtude] = useState("");
-    const [groupe, setGroupe] = useState("");
-    const [classe, setClasse] = useState("");
-    const [ville, setVille] = useState("");
-    const [age, setAge] = useState("");
-    const [image, setImage] = useState("");
+function StudentForm({ onAjouterEtudiant, etudiantAModifier, onmodifierEtudiant }) {
+    const [nom, setNom] = useState(etudiantAModifier?.nom || "");
+    const [prenom, setPrenom] = useState(etudiantAModifier?.prenom || "");
+    const [email, setEmail] = useState(etudiantAModifier?.email || "");
+    const [telephone, setTelephone] = useState(etudiantAModifier?.phone || "");
+    const [filiere, setFiliere] = useState(etudiantAModifier?.filiere || "");
+    const [anneeEtude, setAnneeEtude] = useState(etudiantAModifier?.AnneeEtude || "");
+    const [groupe, setGroupe] = useState(etudiantAModifier?.grupe || "");
+    const [classe, setClasse] = useState(etudiantAModifier?.classe || "");
+    const [ville, setVille] = useState(etudiantAModifier?.ville || "");
+    const [age, setAge] = useState(etudiantAModifier?.age || "");
+    const [image, setImage] = useState(etudiantAModifier?.image || "");
+
+
 
 
 function handleSubmit(e) {
@@ -28,36 +30,54 @@ function handleSubmit(e) {
     ville: ville,
     image: image,
 } ;
+
+if (etudiantAModifier) {
+    onmodifierEtudiant({
+        ...etudiantAModifier,
+        ...nouvelEtudiant,
+    });
+
+} else {
+    onAjouterEtudiant(nouvelEtudiant);
+}
+
 console.log("Nouvel étudiant ajouté :", nouvelEtudiant);
 onAjouterEtudiant(nouvelEtudiant);
 
 }
 
+
+
     return (
         <form onSubmit={handleSubmit} className="StudentForm">
+              <h2>
+                {etudiantAModifier ? "Modifier l'étudiant" : "Ajouter un étudiant"}
+            </h2>
             <div>
-                <label for="nom">Nom :</label> <br/>
+                <label htmlFor="nom">Nom :</label> <br/>
                 <input type="text" id="nom" value={nom} onChange={(e) => setNom(e.target.value)} placeholder="Nom" />  <br/>
             </div>
-            
+          
+
+
             <div>
-                <label for="prenom">Prénom :</label> <br/>
+                <label htmlFor="prenom">Prénom :</label> <br/>
                 <input type="text" id="prenom" value={prenom} onChange={(e) => setPrenom(e.target.value)} placeholder="Prénom" /> <br/>
 
             </div>
             
             <div>
-                <label for="email">Email :</label> <br/>
+                <label htmlFor="email">Email :</label> <br/>
                 <input type="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" /> <br/>
             </div>
 
             <div>
-                <label for="phone">Phone :</label> <br/>
+                <label htmlFor="phone">Phone :</label> <br/>
                 <input type="tel" id="phone" value={telephone} onChange={(e) => setTelephone(e.target.value)} placeholder="Phone" /> <br/>
             </div>
 
             <div>
-                <label for="filiere">Filière :</label> <br/>
+                <label htmlFor="filiere">Filière :</label> <br/>
                 <select id="filiere" value={filiere} onChange={(e) => setFiliere(e.target.value)}> <br/>
                     <option value="GLSI">GLSI</option>
                     <option value="LCS">LCS</option>
@@ -67,7 +87,7 @@ onAjouterEtudiant(nouvelEtudiant);
             </div>
 
             <div>
-                <label for="AnneeEtude">Année d'étude :</label> <br/>
+                <label htmlFor="AnneeEtude">Année d'étude :</label> <br/>
                 <select id="AnneeEtude" value={anneeEtude} onChange={(e) => setAnneeEtude(e.target.value)}>
                     <option value="1">1ère année</option>
                     <option value="2">2ème année</option>
@@ -76,37 +96,37 @@ onAjouterEtudiant(nouvelEtudiant);
             </div>
 
             <div>
-                <label for="grupe">Groupe :</label> <br/>
+                <label htmlFor="grupe">Groupe :</label> <br/>
                 <input type="text" id="grupe" value={groupe} onChange={(e) => setGroupe(e.target.value)} placeholder="Groupe" /> <br/>
             </div>
 
             <div>
-                <label for="classe">Classe :</label> <br/>
+                <label htmlFor="classe">Classe :</label> <br/>
                 <input type="text" id="classe" value={classe} onChange={(e) => setClasse(e.target.value)} placeholder="Classe" /> <br/>
             </div>
 
             <div>
-                <label for="ville">Ville :</label> <br/>
+                <label htmlFor="ville">Ville :</label> <br/>
                 <input type="text" id="ville" value={ville} onChange={(e) => setVille(e.target.value)} placeholder="Ville" /> <br/>
             </div>
 
             <div> 
-                <label for="age">Âge :</label> <br/>
+                <label htmlFor="age">Âge :</label> <br/>
                 <input type="number" id="age" value={age} onChange={(e) => setAge(e.target.value)} placeholder="Âge" /> <br/>
             </div>
 
             <div>
-                <label for="email">Email :</label> <br/>
+                <label htmlFor="email">Email :</label> <br/>
                 <input type="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" /> <br/>
             </div>
 
             <div>  
-                <label for="phone">Phone :</label> <br/>
+                <label htmlFor="phone">Phone :</label> <br/>
                 <input type="tel" id="phone" value={telephone} onChange={(e) => setTelephone(e.target.value)} placeholder="Phone" /> <br/>
             </div>
             
             <div>
-                <label for="filiere">Filière :</label> <br/>
+                <label htmlFor="filiere">Filière :</label> <br/>
                 <select id="filiere" value={filiere} onChange={(e) => setFiliere(e.target.value)}> <br/>
                     <option value="GLSI">GLSI</option>
                     <option value="LCS">LCS</option>
@@ -116,7 +136,7 @@ onAjouterEtudiant(nouvelEtudiant);
             </div>
             
             <div>
-                <label for="AnneeEtude">Année d'étude :</label> <br/>
+                <label htmlFor="AnneeEtude">Année d'étude :</label> <br/>
                 <select id="AnneeEtude" value={anneeEtude} onChange={(e) => setAnneeEtude(e.target.value)}>
                     <option value="1">1ère année</option>
                     <option value="2">2ème année</option>
@@ -125,17 +145,17 @@ onAjouterEtudiant(nouvelEtudiant);
             </div>
             
             <div>
-                <label for="grupe">Groupe :</label> <br/>
+                <label htmlFor="grupe">Groupe :</label> <br/>
                 <input type="text" id="grupe" value={groupe} onChange={(e) => setGroupe(e.target.value)} placeholder="Groupe" /> <br/>
             </div>
            
             <div>
-                <label for="classe">Classe :</label> <br/>
+                <label htmlFor="classe">Classe :</label> <br/>
                 <input type="text" id="classe" value={classe} onChange={(e) => setClasse(e.target.value)} placeholder="Classe" /> <br/>
             </div>
 
             <div>
-                <label for="ville">Ville :</label> <br/>
+                <label htmlFor="ville">Ville :</label> <br/>
                 <input type="text" id="ville" value={ville} onChange={(e) => setVille(e.target.value)} placeholder="Ville" /> <br/>
             </div>
             
@@ -150,7 +170,9 @@ onAjouterEtudiant(nouvelEtudiant);
                 accept="image/*" /> <br/>
             </div>
 
-            <button type="submit" className="btn-submit">Ajouter</button> <br/>
+            <button type="submit" className="btn-submit">
+                {etudiantAModifier ? "Modifier" : "Ajouter"}
+            </button> <br/>
         </form>
     )
 

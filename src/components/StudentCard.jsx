@@ -51,7 +51,7 @@ function StudentCard(props) {
         : "Afficher les cordonnes" }
       </button>
       <button onClick={() => props.supprimer(props.id)}>Supprimer</button>
-      <button onClick={() => props.modifyStudent(props.id)}> Change name</button>
+      <button onClick={() => props.modifyStudent(props.nom,props.prenom,props.age,props.email,props.phone,props.filiere,props.AnneeEtude,props.classe,props.groupe,props.ville)}> Update</button>
     </div>
   );
 }
